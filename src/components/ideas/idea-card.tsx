@@ -146,7 +146,7 @@ export function IdeaCard({ idea, showVoting = true, compact = false, highlight =
 
             {/* AI Summary or Description */}
             {!compact && (
-              <p className="mt-1 text-sm text-gray-600 line-clamp-2">
+              <p className="mt-1 text-sm text-gray-600 line-clamp-2 break-words">
                 {idea.ai_summary || idea.description}
               </p>
             )}

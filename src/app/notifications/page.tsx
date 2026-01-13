@@ -84,7 +84,7 @@ export default function NotificationsPage() {
                         {notification.title}
                       </p>
                       {notification.message && (
-                        <p className="text-sm text-gray-600 mt-1">{notification.message}</p>
+                        <p className="text-sm text-gray-600 mt-1 break-words">{notification.message}</p>
                       )}
                       <p className="text-xs text-gray-400 mt-2">
                         {formatDateTime(notification.created_at)}

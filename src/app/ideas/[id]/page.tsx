@@ -98,8 +98,8 @@ export default function IdeaDetailPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="prose prose-gray max-w-none mb-6"><p className="whitespace-pre-wrap">{idea.description}</p></div>
-            {idea.ai_summary && <div className="p-4 bg-indigo-50 rounded-lg mb-6"><h4 className="font-medium text-indigo-900 mb-2">✨ Sintesi AI</h4><p className="text-indigo-800 text-sm">{idea.ai_summary}</p></div>}
+            <div className="prose prose-gray max-w-none mb-6"><p className="whitespace-pre-wrap break-words">{idea.description}</p></div>
+            {idea.ai_summary && <div className="p-4 bg-indigo-50 rounded-lg mb-6"><h4 className="font-medium text-indigo-900 mb-2">✨ Sintesi AI</h4><p className="text-indigo-800 text-sm break-words">{idea.ai_summary}</p></div>}
             {idea.ai_tags && idea.ai_tags.length > 0 && <div className="flex flex-wrap gap-2 mb-6">{idea.ai_tags.map((tag) => <span key={tag} className="text-sm px-3 py-1 rounded-full bg-gray-100 text-gray-700">#{tag}</span>)}</div>}
             
             {/* Voting */}
@@ -125,7 +125,7 @@ export default function IdeaDetailPage() {
           <Card className={cn("mb-6", idea.status === 'approved' ? "border-green-200 bg-green-50" : "border-red-200 bg-red-50")}>
             <CardHeader><CardTitle className="flex items-center gap-2">{idea.status === 'approved' ? <><CheckCircle className="h-5 w-5 text-green-600" />Approvata dalla Direzione</> : <><XCircle className="h-5 w-5 text-red-600" />Non Approvata</>}</CardTitle></CardHeader>
             <CardContent>
-              <p className={cn("mb-4", idea.status === 'approved' ? "text-green-800" : "text-red-800")}>{idea.direction_motivation}</p>
+              <p className={cn("mb-4 break-words", idea.status === 'approved' ? "text-green-800" : "text-red-800")}>{idea.direction_motivation}</p>
               {idea.scheduled_quarter && <p className="text-sm font-medium text-green-700">📅 Programmata: {idea.scheduled_quarter}</p>}
               {idea.direction_reviewed_at && <p className="text-xs text-gray-500 mt-2">Decisione del {formatDateTime(idea.direction_reviewed_at)}</p>}
             </CardContent>
@@ -146,7 +146,7 @@ export default function IdeaDetailPage() {
                     <span className="text-xs text-gray-400">{formatDateTime(comment.created_at)}</span>
                     {comment.is_direction_reply && <Badge variant="default" className="text-xs bg-purple-600">Direzione</Badge>}
                   </div>
-                  <p className="text-gray-700">{comment.content}</p>
+                  <p className="text-gray-700 break-words">{comment.content}</p>
                 </div>
               ))}</div>
             ) : <p className="text-gray-500 text-center py-4 mb-6">Nessun commento ancora. Sii il primo!</p>}
